@@ -1,0 +1,75 @@
+{
+  "name": "leakhunter",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Secure offline file scanner and leak detector",
+  "author": "LeakHunter Team",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "vite",
+    "dev:electron": "concurrently \"vite\" \"electron .\"",
+    "build": "node scripts/vite-build.mjs",
+    "build:web": "vite build",
+    "build:esbuild": "esbuild electron/main.ts --bundle --platform=node --target=node18 --format=cjs --outfile=dist/main.js && esbuild electron/preload.ts --bundle --platform=node --target=node18 --format=cjs --outfile=dist/preload.js",
+    "build:electron": "npm run build:esbuild && electron-builder --win --x64 --publish=never",
+    "preview": "vite preview",
+    "clean:win": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/clean-win.ps1",
+    "unblock:win": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/unblock-win.ps1",
+    "package": "npm run build:electron",
+    "package:win": "npm run clean:win && npm run build:electron"
+  },
+  "dependencies": {
+    "lucide-react": "^0.563.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-is": "^18.2.0",
+    "recharts": "^3.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.2.1",
+    "electron": "^40.2.1",
+    "electron-builder": "^24.13.3",
+    "electron-is-dev": "^3.0.1",
+    "esbuild": "^0.27.3",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  },
+  "build": {
+    "appId": "com.leakhunter.app",
+    "productName": "LeakHunter",
+    "artifactName": "${productName}-Setup-${version}.${ext}",
+    "npmRebuild": false,
+    "asar": true,
+    "asarUnpack": [],
+    "directories": {
+      "buildResources": "assets",
+      "output": "release-out"
+    },
+    "extraResources": [
+      {
+        "from": "assets/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "files": [
+      "dist/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

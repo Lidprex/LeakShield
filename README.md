@@ -105,12 +105,12 @@ A clear side-by-side comparison showing **insecure code patterns** alongside **s
 ### 🌐 Web Interface (Recommended)
 
 ```bash
-git clone https://github.com/Lidprex/LeakShield
+git clone https://github.com/yourusername/leakhunter.git
 cd leakhunter
 npm install
 npm run dev
 Open: http://localhost:3000
-```
+
 🐍 Python CLI Tool
 python leakhunter.py --path ./your-project
 💻 Usage Examples
@@ -211,3 +211,17 @@ The authors assume no responsibility for misuse.
 
 Built with 🛡️ for a safer web.
 Happy (and secure) coding!
+
+---
+
+## Desktop App (Windows .exe)
+
+This repo includes an Electron wrapper + `electron-builder` to ship LeakHunter as a Windows installer.
+
+1) Put your taskbar icon here: `assets/icon.png`
+2) Unblock Windows-downloaded executables (helps with EPERM): `npm run unblock:win`
+3) Build the installer: `npm run package:win`
+
+Output goes to `release/` (e.g. `LeakHunter-Setup-1.0.0.exe`).
+
+If you still see `spawn EPERM` on Windows, it’s usually Defender/AV or “Controlled folder access” blocking `node_modules/.../*.exe` (run PowerShell as Admin and add an exclusion for the project folder).
